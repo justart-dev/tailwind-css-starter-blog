@@ -163,6 +163,11 @@ export const categories = [
         description: '소스 코드를 공유하기 좋은 깔끔한 이미지로 변환',
       },
       {
+        name: 'cron-job.org',
+        url: 'https://console.cron-job.org',
+        description: 'URL을 정해진 주기로 호출해 주는 무료 크론 스케줄러',
+      },
+      {
         name: 'Microsoft Clarity',
         url: 'https://clarity.microsoft.com/',
         description: '사용자의 행동을 히트맵과 녹화로 확인하는 UX 분석 도구',
@@ -220,6 +225,11 @@ export const categories = [
     title: '내가 만든 장난감들',
     description: '가볍게 시작해서 꾸준히 다듬어온 개인 프로젝트 모음',
     links: [
+      {
+        name: 'SIBI',
+        url: 'https://sibi-game.onrender.com',
+        description: '눈 마주친 학생과 시비 붙어 싸우는 3D 학교 격투 게임',
+      },
       {
         name: 'Clip Memo',
         url: 'https://clip-memo.vercel.app',
