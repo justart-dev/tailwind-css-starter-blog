@@ -233,7 +233,7 @@ export const categories = [
       {
         name: '직심',
         url: 'https://tossminiapp.com/s/FWed7dlc',
-        description: '앱 설치 없이 토스에서 바로 쓰는 직장인 소셜 미니앱',
+        description: '직장인들을 위한 앱인토스 소셜 미니앱',
       },
       {
         name: 'Patch Log',
