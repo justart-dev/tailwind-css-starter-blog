@@ -231,6 +231,11 @@ export const categories = [
         description: '눈 마주친 학생과 시비 붙어 싸우는 3D 학교 격투 게임',
       },
       {
+        name: '직심',
+        url: 'https://tossminiapp.com/s/FWed7dlc',
+        description: '앱 설치 없이 토스에서 바로 쓰는 직장인 소셜 미니앱',
+      },
+      {
         name: 'Patch Log',
         url: 'https://patchlog.vercel.app',
         description: '해외 스팀 게임의 패치 내역을 한글로 번역하여 제공',
