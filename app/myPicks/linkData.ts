@@ -231,11 +231,6 @@ export const categories = [
         description: '눈 마주친 학생과 시비 붙어 싸우는 3D 학교 격투 게임',
       },
       {
-        name: 'Clip Memo',
-        url: 'https://clip-memo.vercel.app',
-        description: 'PWA 기반으로 언제 어디서든 빠르게 기록하는 메모 웹 앱',
-      },
-      {
         name: 'Patch Log',
         url: 'https://patchlog.vercel.app',
         description: '해외 스팀 게임의 패치 내역을 한글로 번역하여 제공',
@@ -244,6 +239,11 @@ export const categories = [
         name: 'Taillog',
         url: 'https://chromewebstore.google.com/detail/taillog-console-network-l/nomgkaaaojblgcgkmiepaaggbfpeeobm?authuser=0&hl=ko',
         description: '브라우저 콘솔에서 네트워크 요청을 확인할 수 있는 툴',
+      },
+      {
+        name: 'Clip Memo',
+        url: 'https://clip-memo.vercel.app',
+        description: 'PWA 기반으로 언제 어디서든 빠르게 기록하는 메모 웹 앱',
       },
     ],
   },
