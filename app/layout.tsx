@@ -154,6 +154,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <SearchProvider searchConfig={siteMetadata.search as SearchConfig}>
               <div className="site-shell relative isolate flex min-h-screen flex-col overflow-x-clip">
                 <Header />
+                <div aria-hidden className="h-14 sm:hidden" />
                 <main className="mb-auto flex-1">
                   <SectionContainer>{children}</SectionContainer>
                 </main>

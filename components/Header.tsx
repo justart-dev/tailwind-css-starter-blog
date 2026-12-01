@@ -21,8 +21,8 @@ const Header = () => {
   return (
     <header
       className={`${
-        siteMetadata.stickyNav ? 'sticky top-0 z-40' : 'relative z-40'
-      } w-full bg-[var(--gray-100)]/90 backdrop-blur-md`}
+        siteMetadata.stickyNav ? 'fixed inset-x-0 top-0 z-40 sm:sticky' : 'relative z-40'
+      } w-full bg-[var(--gray-100)] sm:bg-[var(--gray-100)]/90 sm:backdrop-blur-md`}
     >
       <div className="mx-auto flex h-14 w-full max-w-[688px] items-center justify-between gap-4 px-6">
         <Link
