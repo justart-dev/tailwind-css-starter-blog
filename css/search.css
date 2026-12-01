@@ -1,0 +1,81 @@
+/*
+ * Search palette (Pliny KBar modal) aligned with the site's minimal tokens.
+ * Selectors only touch the kbar portal: role="listbox" and its item ids.
+ */
+
+div[style*='position: fixed']:has(input[role='combobox']) {
+  background-color: color-mix(in srgb, var(--gray-1200) 18%, transparent);
+  padding-top: 12vh;
+  backdrop-filter: blur(4px);
+}
+
+div[class*='rounded-2xl']:has(input[role='combobox']) {
+  border-radius: 12px;
+  border-color: var(--gray-400);
+  background-color: var(--gray-100);
+  box-shadow: 0 16px 40px -20px color-mix(in srgb, var(--gray-1200) 35%, transparent);
+}
+
+div[class*='rounded-2xl']:has(input[role='combobox']) > div > div:first-child {
+  border-bottom: 1px solid var(--gray-400);
+}
+
+input[role='combobox'] {
+  color: var(--gray-1200);
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+
+input[role='combobox']::placeholder {
+  color: var(--gray-900);
+}
+
+div[class*='rounded-2xl']:has(input[role='combobox']) kbd {
+  border-color: var(--gray-500);
+  border-radius: 4px;
+  color: var(--gray-900);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+div[class*='rounded-2xl']:has(input[role='combobox']) svg {
+  color: var(--gray-900);
+}
+
+[role='listbox'] .text-primary-600 {
+  color: var(--gray-1000);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+[role='listbox'] .border-gray-100 {
+  border-color: var(--gray-400);
+}
+
+[role='listbox'] .bg-primary-600 {
+  background-color: var(--gray-300);
+  color: var(--gray-1200);
+}
+
+[role='listbox'] .text-gray-700 {
+  color: var(--gray-1100);
+}
+
+[role='listbox'] .text-gray-200 {
+  color: var(--gray-900);
+}
+
+[role='listbox'] .text-gray-400 {
+  color: var(--gray-900);
+}
+
+[role='listbox'] [id^='kbar-listbox-item'] > div > div {
+  border-radius: 8px;
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[role='listbox'] [id^='kbar-listbox-item'] > div > div > div > div > div:first-child {
+  font-size: 12px;
+  letter-spacing: 0;
+  margin-bottom: 2px;
+}

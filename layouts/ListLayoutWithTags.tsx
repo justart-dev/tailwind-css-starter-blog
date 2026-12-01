@@ -2,18 +2,16 @@
 
 import { usePathname } from 'next/navigation'
 import { slug } from 'github-slugger'
-import { formatDate } from 'pliny/utils/formatDate'
 import { CoreContent } from 'pliny/utils/contentlayer'
 import type { Blog } from 'contentlayer/generated'
 import Link from '@/components/Link'
-import Tag from '@/components/Tag'
-import siteMetadata from '@/data/siteMetadata'
 import tagData from 'app/tag-data.json'
 
 interface PaginationProps {
   totalPages: number
   currentPage: number
 }
+
 interface ListLayoutProps {
   posts: CoreContent<Blog>[]
   title: string
@@ -24,6 +22,15 @@ interface ListLayoutProps {
   pagination?: PaginationProps
 }
 
+function formatCompactDate(dateString: string) {
+  const date = new Date(dateString)
+  if (Number.isNaN(date.getTime())) return dateString
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${year}.${month}.${day}`
+}
+
 function Pagination({ totalPages, currentPage }: PaginationProps) {
   const pathname = usePathname()
   const basePath = pathname.replace(/^\//, '').replace(/\/page\/\d+$/, '')
@@ -31,77 +38,49 @@ function Pagination({ totalPages, currentPage }: PaginationProps) {
   const nextPage = currentPage + 1 <= totalPages
 
   return (
-    <div className="pt-10 pb-4">
-      <nav className="border-t border-black/8 pt-5 dark:border-white/10">
-        <div className="flex items-center justify-between gap-6">
-          <div className="min-w-0 flex-1">
-            {prevPage ? (
-              <Link
-                href={
-                  currentPage - 1 === 1 ? `/${basePath}/` : `/${basePath}/page/${currentPage - 1}`
-                }
-                rel="prev"
-                className="group inline-flex flex-col gap-1 text-left"
-              >
-                <span className="text-[11px] font-semibold tracking-[0.18em] text-gray-400 uppercase transition-colors group-hover:text-gray-500 dark:text-gray-500 dark:group-hover:text-gray-400">
-                  Previous page
-                </span>
-                <span className="text-sm font-medium text-gray-700 transition-colors group-hover:text-gray-950 dark:text-gray-300 dark:group-hover:text-white">
-                  ← {currentPage - 1}
-                </span>
-              </Link>
-            ) : (
-              <div className="inline-flex flex-col gap-1 text-left opacity-35">
-                <span className="text-[11px] font-semibold tracking-[0.18em] text-gray-400 uppercase dark:text-gray-500">
-                  Previous page
-                </span>
-                <span className="text-sm font-medium text-gray-500 dark:text-gray-400">—</span>
-              </div>
-            )}
-          </div>
-
-          <div className="shrink-0 text-center">
-            <div className="text-[11px] font-semibold tracking-[0.18em] text-gray-400 uppercase dark:text-gray-500">
-              Page
-            </div>
-            <div className="mt-1 text-sm font-medium text-gray-700 dark:text-gray-300">
-              {currentPage} / {totalPages}
-            </div>
-          </div>
-
-          <div className="min-w-0 flex-1 text-right">
-            {nextPage ? (
-              <Link
-                href={`/${basePath}/page/${currentPage + 1}`}
-                rel="next"
-                className="group inline-flex flex-col gap-1 text-right"
-              >
-                <span className="text-[11px] font-semibold tracking-[0.18em] text-gray-400 uppercase transition-colors group-hover:text-gray-500 dark:text-gray-500 dark:group-hover:text-gray-400">
-                  Next page
-                </span>
-                <span className="text-sm font-medium text-gray-700 transition-colors group-hover:text-gray-950 dark:text-gray-300 dark:group-hover:text-white">
-                  {currentPage + 1} →
-                </span>
-              </Link>
-            ) : (
-              <div className="inline-flex flex-col gap-1 text-right opacity-35">
-                <span className="text-[11px] font-semibold tracking-[0.18em] text-gray-400 uppercase dark:text-gray-500">
-                  Next page
-                </span>
-                <span className="text-sm font-medium text-gray-500 dark:text-gray-400">—</span>
-              </div>
-            )}
-          </div>
+    <nav aria-label="Pagination" className="mt-10 border-t border-[var(--gray-400)] pt-6">
+      <div className="flex items-center justify-between gap-4 text-[14px]">
+        <div className="flex-1">
+          {prevPage ? (
+            <Link
+              href={
+                currentPage - 1 === 1 ? `/${basePath}/` : `/${basePath}/page/${currentPage - 1}`
+              }
+              rel="prev"
+              className="text-[var(--gray-1100)] transition-colors duration-150 hover:text-[var(--gray-1200)]"
+            >
+              ← Previous
+            </Link>
+          ) : (
+            <span className="text-[var(--gray-800)]">← Previous</span>
+          )}
         </div>
-      </nav>
-    </div>
+
+        <span className="text-[13px] text-[var(--gray-900)] tabular-nums">
+          {currentPage} / {totalPages}
+        </span>
+
+        <div className="flex-1 text-right">
+          {nextPage ? (
+            <Link
+              href={`/${basePath}/page/${currentPage + 1}`}
+              rel="next"
+              className="text-[var(--gray-1100)] transition-colors duration-150 hover:text-[var(--gray-1200)]"
+            >
+              Next →
+            </Link>
+          ) : (
+            <span className="text-[var(--gray-800)]">Next →</span>
+          )}
+        </div>
+      </div>
+    </nav>
   )
 }
 
 export default function ListLayoutWithTags({
   posts,
   title,
-  eyebrow = 'Justart-dev archive',
   description = '개발 과정에서 마주친 고민과 작은 배움, 프로젝트의 흐름을 차분히 기록합니다.',
   totalPostCount,
   initialDisplayPosts = [],
@@ -114,129 +93,87 @@ export default function ListLayoutWithTags({
   const sortedTags = tagKeys.sort((a, b) => tagCounts[b] - tagCounts[a])
 
   const displayPosts = initialDisplayPosts.length > 0 ? initialDisplayPosts : posts
+  const currentTagSlug = pathname.includes('/tags/') ? decodeURI(pathname.split('/tags/')[1]) : ''
 
   return (
-    <div className="pt-6 pb-4 md:pt-8">
-      <section className="pt-2 pb-10 md:pt-6 md:pb-10 lg:border-b lg:border-black/8 dark:lg:border-white/10">
-        <div className="max-w-4xl space-y-8">
-          <div className="text-[11px] font-semibold tracking-[0.24em] text-gray-500 uppercase dark:text-gray-400">
-            {eyebrow}
-          </div>
-          <h1 className="max-w-4xl text-4xl font-semibold tracking-[-0.07em] text-gray-950 sm:text-6xl dark:text-white">
-            {title}
-          </h1>
-          <p className="max-w-2xl text-base leading-8 text-gray-600 sm:text-lg dark:text-gray-300">
-            {description}
-          </p>
-        </div>
-      </section>
+    <div className="pt-12 pb-4 sm:pt-16">
+      <header>
+        <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-[var(--gray-1200)] sm:text-[24px]">
+          {title}
+        </h1>
+        <p className="mt-2 text-[15px] leading-relaxed text-[var(--gray-1100)]">{description}</p>
+      </header>
 
-      <div className="overflow-x-auto pb-2 sm:hidden">
-        <div className="flex min-w-full gap-2">
+      {/* Topic Filter Strip (wraps so every topic stays visible without horizontal scroll) */}
+      <nav aria-label="Filter by topic" className="mt-6">
+        <div className="flex flex-wrap items-center gap-1 border-b border-[var(--gray-400)] pb-3">
           <Link
             href="/blog"
-            className={`rounded-full border px-4 py-2 text-xs font-semibold whitespace-nowrap transition-colors duration-150 ${!pathname.includes('/tags/') ? 'border-gray-950 bg-gray-950 text-white dark:border-white dark:bg-white dark:text-gray-950' : 'border-gray-200 bg-white/80 text-gray-700 hover:border-gray-950 hover:text-gray-950 dark:border-white/10 dark:bg-white/5 dark:text-gray-200 dark:hover:border-white dark:hover:text-white'}`}
+            className={`rounded-md px-2.5 py-1 text-[13px] transition-colors duration-150 ${
+              !pathname.includes('/tags/')
+                ? 'bg-[var(--gray-300)] font-medium text-[var(--gray-1200)]'
+                : 'text-[var(--gray-1000)] hover:bg-[var(--gray-300)] hover:text-[var(--gray-1200)]'
+            }`}
             aria-label="View all posts"
           >
-            ALL
+            All <span className="tabular-nums opacity-70">{allPostCount}</span>
           </Link>
-          {sortedTags.map((t) => (
-            <Link
-              key={t}
-              href={`/tags/${slug(t)}`}
-              className={`rounded-full border px-4 py-2 text-xs font-semibold whitespace-nowrap transition-colors duration-150 ${decodeURI(pathname.split('/tags/')[1]) === slug(t) ? 'border-gray-950 bg-gray-950 text-white dark:border-white dark:bg-white dark:text-gray-950' : 'border-gray-200 bg-white/80 text-gray-700 hover:border-gray-950 hover:text-gray-950 dark:border-white/10 dark:bg-white/5 dark:text-gray-200 dark:hover:border-white dark:hover:text-white'}`}
-              aria-label={`View posts tagged ${t}`}
-            >
-              {t}
-            </Link>
-          ))}
+          {sortedTags.map((t) => {
+            const active = currentTagSlug === slug(t)
+            return (
+              <Link
+                key={t}
+                href={`/tags/${slug(t)}`}
+                className={`rounded-md px-2.5 py-1 text-[13px] transition-colors duration-150 ${
+                  active
+                    ? 'bg-[var(--gray-300)] font-medium text-[var(--gray-1200)]'
+                    : 'text-[var(--gray-1000)] hover:bg-[var(--gray-300)] hover:text-[var(--gray-1200)]'
+                }`}
+                aria-label={`View posts tagged ${t}`}
+              >
+                {t} <span className="tabular-nums opacity-70">{tagCounts[t]}</span>
+              </Link>
+            )
+          })}
         </div>
-      </div>
+      </nav>
 
-      <section className="grid items-start gap-12 py-14 lg:grid-cols-[280px_minmax(0,1fr)] lg:border-t lg:border-black/8 dark:lg:border-white/10">
-        <aside className="hidden lg:block">
-          <div className="sticky top-28 overflow-hidden lg:pr-6">
-            <div>
-              <div className="mb-4 text-[11px] font-semibold tracking-[0.24em] text-gray-500 uppercase dark:text-gray-400">
-                Browse by topic
-              </div>
-              {pathname.startsWith('/blog') ? (
-                <h3 className="border-b border-black/8 px-0 py-3 text-sm font-semibold text-gray-950 dark:border-white/10 dark:text-white">
-                  {`All Posts (${allPostCount})`}
-                </h3>
-              ) : (
-                <Link
-                  href={`/blog`}
-                  className="block border-b border-black/8 px-0 py-3 text-sm font-semibold text-gray-700 transition-colors hover:text-gray-950 dark:border-white/10 dark:text-gray-300 dark:hover:text-white"
-                >
-                  {`All Posts (${allPostCount})`}
-                </Link>
-              )}
-              <ul className="mt-2 divide-y divide-black/8 dark:divide-white/10">
-                {sortedTags.map((t) => {
-                  return (
-                    <li key={t}>
-                      {decodeURI(pathname.split('/tags/')[1]) === slug(t) ? (
-                        <h3 className="block px-0 py-3 text-sm font-semibold text-gray-950 dark:text-white">
-                          {`${t} (${tagCounts[t]})`}
-                        </h3>
-                      ) : (
-                        <Link
-                          href={`/tags/${slug(t)}`}
-                          className="block px-0 py-3 text-sm font-medium text-gray-500 transition-colors duration-200 hover:text-gray-950 dark:text-gray-300 dark:hover:text-white"
-                          aria-label={`View posts tagged ${t}`}
-                        >
-                          {`${t} (${tagCounts[t]})`}
-                        </Link>
-                      )}
-                    </li>
-                  )
-                })}
-              </ul>
-            </div>
-          </div>
-        </aside>
-
-        <div className="w-full min-w-0">
-          <ul className="w-full divide-y divide-black/8 dark:divide-white/10">
-            {displayPosts.map((post) => {
-              const { path, date, title, summary, tags } = post
-              return (
-                <li key={path} className="py-6 first:pt-0 last:pb-0">
-                  <article className="space-y-3">
-                    <div className="flex flex-wrap items-center gap-2">
-                      {tags?.map((tag) => (
-                        <Tag key={tag} text={tag} interactive={false} />
-                      ))}
-                      <span className="text-xs text-gray-400 dark:text-gray-500">·</span>
+      {/* Post List */}
+      <section className="mt-6">
+        <ul className="flex flex-col gap-1">
+          {displayPosts.map((post) => {
+            const { path, date, title: postTitle, summary } = post
+            return (
+              <li key={path}>
+                <article>
+                  <Link href={`/${path}`} className="list-row block no-underline">
+                    <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                      <h2 className="text-[15px] font-medium text-[var(--gray-1200)]">
+                        {postTitle}
+                      </h2>
                       <time
                         dateTime={date}
-                        className="text-xs tracking-wide text-gray-400 dark:text-gray-500"
+                        className="shrink-0 text-[13px] text-[var(--gray-900)] tabular-nums"
                         suppressHydrationWarning
                       >
-                        {formatDate(date, siteMetadata.locale)}
+                        {formatCompactDate(date)}
                       </time>
                     </div>
-                    <h2 className="text-2xl font-semibold tracking-[-0.04em] text-gray-950 sm:text-3xl dark:text-white">
-                      <Link
-                        href={`/${path}`}
-                        className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
-                      >
-                        {title}
-                      </Link>
-                    </h2>
-                    <div className="max-w-2xl text-sm leading-7 text-gray-600 sm:text-base dark:text-gray-300">
-                      {summary}
-                    </div>
-                  </article>
-                </li>
-              )
-            })}
-          </ul>
-          {pagination && pagination.totalPages > 1 && (
-            <Pagination currentPage={pagination.currentPage} totalPages={pagination.totalPages} />
-          )}
-        </div>
+                    {summary && (
+                      <p className="mt-1 text-[14px] leading-relaxed text-[var(--gray-1100)]">
+                        {summary}
+                      </p>
+                    )}
+                  </Link>
+                </article>
+              </li>
+            )
+          })}
+        </ul>
+
+        {pagination && pagination.totalPages > 1 && (
+          <Pagination currentPage={pagination.currentPage} totalPages={pagination.totalPages} />
+        )}
       </section>
     </div>
   )

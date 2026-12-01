@@ -15,7 +15,6 @@ export default async function Page() {
   const tagCounts = tagData as Record<string, number>
   const tagKeys = Object.keys(tagCounts)
   const sortedTags = tagKeys.sort((a, b) => tagCounts[b] - tagCounts[a])
-  const totalTopics = sortedTags.length
   const collectionDescription =
     '블로그에서 다루는 주제를 태그 기준으로 모아볼 수 있는 인덱스입니다.'
 
@@ -47,36 +46,45 @@ export default async function Page() {
           }),
         }}
       />
-      <div className="pt-6 pb-4 md:pt-8">
-        <section className="border-b border-black/8 pt-2 pb-10 md:pt-6 md:pb-10 dark:border-white/10">
-          <div className="max-w-4xl space-y-6">
-            <div className="text-[11px] font-semibold tracking-[0.24em] text-gray-500 uppercase dark:text-gray-400">
-              Topics
-            </div>
-            <h1 className="max-w-4xl text-4xl font-semibold tracking-[-0.07em] text-gray-950 sm:text-6xl dark:text-white">
-              Tags
-            </h1>
-            <div className="text-sm text-gray-500 dark:text-gray-400">{totalTopics} topics</div>
-          </div>
-        </section>
 
-        <section className="border-t border-black/8 py-14 dark:border-white/10">
+      <div className="pt-12 pb-4 sm:pt-16">
+        <header className="border-b border-[var(--gray-400)] pb-6">
+          <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-[var(--gray-1200)] sm:text-[24px]">
+            Tags
+          </h1>
+          <p className="mt-2 text-[15px] leading-relaxed text-[var(--gray-1100)]">
+            블로그에서 다루는 주제를 태그 기준으로 모아봅니다.
+          </p>
+        </header>
+
+        <section className="mt-6">
           {tagKeys.length === 0 ? (
-            <div className="text-sm text-gray-500 dark:text-gray-400">No tags found.</div>
+            <div className="text-[14px] text-[var(--gray-1000)]">No tags found.</div>
           ) : (
-            <div className="max-w-5xl">
-              <div className="flex flex-wrap gap-3 md:gap-4">
-                {sortedTags.map((tag) => (
+            <ul className="flex flex-col">
+              {sortedTags.map((tag, index) => (
+                <li key={tag}>
                   <Link
-                    key={tag}
                     href={`/tags/${slug(tag)}`}
-                    className="inline-flex items-center px-1 py-1 text-sm font-medium tracking-[-0.02em] text-gray-700 no-underline dark:text-gray-300"
+                    className="group flex items-center gap-3 py-2 no-underline"
                   >
-                    #{tag}
+                    <span className="w-5 shrink-0 text-[12px] text-[var(--gray-800)] tabular-nums">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span className="text-[15px] font-medium text-[var(--gray-1100)] transition-colors duration-150 group-hover:text-[var(--gray-1200)]">
+                      {tag}
+                    </span>
+                    <span
+                      aria-hidden
+                      className="min-w-6 flex-1 border-b border-dotted border-[var(--gray-700)]"
+                    />
+                    <span className="text-[13px] text-[var(--gray-900)] tabular-nums">
+                      {tagCounts[tag]}
+                    </span>
                   </Link>
-                ))}
-              </div>
-            </div>
+                </li>
+              ))}
+            </ul>
           )}
         </section>
       </div>

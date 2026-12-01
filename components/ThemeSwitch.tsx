@@ -7,123 +7,114 @@ import { Menu, MenuButton, MenuItem, MenuItems, Transition } from '@headlessui/r
 const Sun = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 20 20"
-    fill="currentColor"
-    className="h-5 w-5"
-    style={{ width: '1.25rem', height: '1.25rem', flexShrink: 0 }}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.75"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="h-4 w-4"
+    style={{ width: '1rem', height: '1rem', flexShrink: 0 }}
   >
-    <path
-      fillRule="evenodd"
-      d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
-      clipRule="evenodd"
-    />
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2" />
+    <path d="M12 20v2" />
+    <path d="m4.93 4.93 1.41 1.41" />
+    <path d="m17.66 17.66 1.41 1.41" />
+    <path d="M2 12h2" />
+    <path d="M20 12h2" />
+    <path d="m6.34 17.66-1.41 1.41" />
+    <path d="m19.07 4.93-1.41 1.41" />
   </svg>
 )
+
 const Moon = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 20 20"
-    fill="currentColor"
-    className="h-5 w-5"
-    style={{ width: '1.25rem', height: '1.25rem', flexShrink: 0 }}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.75"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="h-4 w-4"
+    style={{ width: '1rem', height: '1rem', flexShrink: 0 }}
   >
-    <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
+    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
   </svg>
 )
+
 const Monitor = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 20 20"
+    viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2"
+    strokeWidth="1.75"
     strokeLinecap="round"
     strokeLinejoin="round"
-    className="h-5 w-5"
-    style={{ width: '1.25rem', height: '1.25rem', flexShrink: 0 }}
+    className="h-4 w-4"
+    style={{ width: '1rem', height: '1rem', flexShrink: 0 }}
   >
-    <rect x="3" y="3" width="14" height="10" rx="2" ry="2"></rect>
-    <line x1="7" y1="17" x2="13" y2="17"></line>
-    <line x1="10" y1="13" x2="10" y2="17"></line>
+    <rect x="2" y="3" width="20" height="14" rx="2" />
+    <line x1="8" y1="21" x2="16" y2="21" />
+    <line x1="12" y1="17" x2="12" y2="21" />
   </svg>
 )
-const Blank = () => <svg className="h-5 w-5" style={{ width: '1.25rem', height: '1.25rem' }} />
+
+const Blank = () => <span className="inline-block h-4 w-4" />
 
 const ThemeSwitch = () => {
   const [mounted, setMounted] = useState(false)
   const { theme, setTheme, resolvedTheme } = useTheme()
 
-  // When mounted on client, now we can show the UI
   useEffect(() => setMounted(true), [])
 
   return (
     <div className="flex items-center">
       <Menu as="div" className="relative inline-block text-left">
-        <div className="flex items-center justify-center text-gray-500 dark:text-gray-400">
-          <MenuButton
-            aria-label="Theme switcher"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:text-gray-950 dark:hover:text-white"
-          >
-            {mounted ? resolvedTheme === 'dark' ? <Moon /> : <Sun /> : <Blank />}
-          </MenuButton>
-        </div>
+        <MenuButton
+          aria-label="Theme switcher"
+          className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-[var(--gray-1000)] transition-colors duration-150 hover:bg-[var(--gray-300)] hover:text-[var(--gray-1200)]"
+        >
+          {mounted ? resolvedTheme === 'dark' ? <Moon /> : <Sun /> : <Blank />}
+        </MenuButton>
+
         <Transition
           as={Fragment}
-          enter="transition ease-out duration-100"
+          enter="transition ease-out duration-120"
           enterFrom="transform opacity-0 scale-95"
           enterTo="transform opacity-100 scale-100"
           leave="transition ease-in duration-75"
           leaveFrom="transform opacity-100 scale-100"
           leaveTo="transform opacity-0 scale-95"
         >
-          <MenuItems className="bg-paper dark:bg-ink absolute right-0 z-50 mt-2 w-36 origin-top-right divide-y divide-black/8 rounded-2xl border border-black/8 p-1 shadow-lg ring-0 shadow-black/5 focus:outline-hidden dark:divide-white/10 dark:border-white/10">
-            <div className="p-1">
-              <MenuItem>
+          <MenuItems className="ds-menu absolute right-0 z-50 mt-2 w-32 origin-top-right rounded-lg p-1 focus:outline-hidden">
+            {(
+              [
+                { value: 'light', label: 'Light', icon: <Sun /> },
+                { value: 'dark', label: 'Dark', icon: <Moon /> },
+                { value: 'system', label: 'System', icon: <Monitor /> },
+              ] as const
+            ).map((option) => (
+              <MenuItem key={option.value}>
                 {({ focus }) => (
                   <button
-                    onClick={() => setTheme('light')}
-                    className={`${focus ? 'text-ink dark:text-paper bg-gray-200 dark:bg-gray-700' : 'text-muted'} ${
-                      theme === 'light' ? 'font-semibold' : ''
-                    } group flex w-full items-center rounded-xl px-3 py-2 text-sm transition-colors`}
+                    onClick={() => setTheme(option.value)}
+                    className={`${
+                      focus
+                        ? 'bg-[var(--gray-300)] text-[var(--gray-1200)]'
+                        : 'text-[var(--gray-1100)]'
+                    } ${
+                      theme === option.value ? 'font-medium text-[var(--gray-1200)]' : ''
+                    } flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-[13px] transition-colors duration-100`}
                   >
-                    <div className="mr-2">
-                      <Sun />
-                    </div>
-                    Light
+                    {option.icon}
+                    <span>{option.label}</span>
                   </button>
                 )}
               </MenuItem>
-              <MenuItem>
-                {({ focus }) => (
-                  <button
-                    onClick={() => setTheme('dark')}
-                    className={`${focus ? 'text-ink dark:text-paper bg-gray-200 dark:bg-gray-700' : 'text-muted'} ${
-                      theme === 'dark' ? 'font-semibold' : ''
-                    } group flex w-full items-center rounded-xl px-3 py-2 text-sm transition-colors`}
-                  >
-                    <div className="mr-2">
-                      <Moon />
-                    </div>
-                    Dark
-                  </button>
-                )}
-              </MenuItem>
-              <MenuItem>
-                {({ focus }) => (
-                  <button
-                    onClick={() => setTheme('system')}
-                    className={`${focus ? 'text-ink dark:text-paper bg-gray-200 dark:bg-gray-700' : 'text-muted'} ${
-                      theme === 'system' ? 'font-semibold' : ''
-                    } group flex w-full items-center rounded-xl px-3 py-2 text-sm transition-colors`}
-                  >
-                    <div className="mr-2">
-                      <Monitor />
-                    </div>
-                    System
-                  </button>
-                )}
-              </MenuItem>
-            </div>
+            ))}
           </MenuItems>
         </Transition>
       </Menu>

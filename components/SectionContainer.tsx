@@ -5,5 +5,5 @@ interface Props {
 }
 
 export default function SectionContainer({ children }: Props) {
-  return <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">{children}</section>
+  return <section className="mx-auto w-full max-w-[688px] px-6">{children}</section>
 }

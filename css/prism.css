@@ -9,7 +9,7 @@
 
 /* Code title styles */
 .remark-code-title {
-  @apply rounded-xs bg-gray-700 px-5 py-3 font-mono text-sm font-bold text-gray-200 dark:bg-gray-800;
+  @apply rounded-t-lg border-b border-white/10 bg-[#222221] px-4 py-2.5 font-mono text-xs font-medium text-[#b5b3ad];
 }
 
 .remark-code-title + div > pre {
@@ -34,7 +34,7 @@
 }
 
 .highlight-line {
-  @apply border-primary-500 -mx-4 border-l-4 bg-gray-700/50;
+  @apply -mx-4 border-l-4 border-[#b5b3ad] bg-white/8;
 }
 
 .line-number::before {
@@ -128,4 +128,3 @@
 .token.table {
   display: inline;
 }
-

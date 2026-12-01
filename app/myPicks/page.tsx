@@ -58,67 +58,76 @@ export default function LinkCollection() {
           }),
         }}
       />
-      <div className="pt-6 pb-4 md:pt-8">
-        <section className="border-b border-black/8 pt-2 pb-10 md:pt-6 md:pb-10 dark:border-white/10">
-          <div className="max-w-4xl space-y-8">
-            <div className="text-[11px] font-semibold tracking-[0.24em] text-gray-500 uppercase dark:text-gray-400">
-              Collected references
-            </div>
-            <h1 className="max-w-4xl text-4xl font-semibold tracking-[-0.07em] text-gray-950 sm:text-6xl dark:text-white">
-              My Picks
-            </h1>
-            <p className="max-w-2xl text-base leading-8 text-gray-600 sm:text-lg dark:text-gray-300">
-              작업하다가 자주 다시 찾게 되는 링크들만 조용히 모아둔 개인 컬렉션입니다.
-            </p>
-          </div>
-        </section>
 
-        <div className="space-y-0 border-t border-black/8 py-14 dark:border-white/10">
+      <div className="pt-12 pb-4 sm:pt-16">
+        <header>
+          <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-[var(--gray-1200)] sm:text-[24px]">
+            My Picks
+            <span className="sr-only"> 추천 링크 모음</span>
+          </h1>
+          <p className="mt-2 text-[15px] leading-relaxed text-[var(--gray-1100)]">
+            작업하다가 자주 다시 찾게 되는 링크들만 조용히 모아둔 개인 컬렉션입니다.
+          </p>
+        </header>
+
+        <nav aria-label="My Picks categories" className="mt-6">
+          <div className="flex flex-wrap items-center gap-1 border-b border-[var(--gray-400)] pb-3">
+            {categories.map((category) => (
+              <a
+                key={category.title}
+                href={`#${encodeURIComponent(category.title)}`}
+                className="rounded-md px-2.5 py-1 text-[13px] text-[var(--gray-1000)] transition-colors duration-150 hover:bg-[var(--gray-300)] hover:text-[var(--gray-1200)]"
+              >
+                {category.title}
+              </a>
+            ))}
+          </div>
+        </nav>
+
+        <div className="mt-10 space-y-10">
           {categories.map((category, index) => (
             <section
               key={category.title}
               id={encodeURIComponent(category.title)}
-              className={`${index !== 0 ? 'border-t border-black/8 pt-10 dark:border-white/10' : ''} pb-10`}
+              className={`scroll-mt-24 ${
+                index !== 0 ? 'border-t border-[var(--gray-400)] pt-9' : ''
+              }`}
             >
-              <div className="grid gap-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-12">
-                <div className="space-y-3 lg:pr-4">
-                  <div className="text-[11px] font-semibold tracking-[0.24em] text-gray-500 uppercase dark:text-gray-400">
-                    Collection
-                  </div>
-                  <h2 className="text-2xl font-semibold tracking-[-0.04em] text-gray-950 sm:text-3xl dark:text-white">
+              <div className="grid gap-3 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-8">
+                <div className="lg:sticky lg:top-[76px] lg:self-start">
+                  <h2 className="text-[12px] font-semibold tracking-[0.12em] text-[var(--gray-1200)] uppercase">
                     {category.title}
                   </h2>
-                  <p className="text-sm leading-7 text-gray-600 dark:text-gray-300">
-                    {category.description}
-                  </p>
+                  <span className="mt-1 block text-[12px] text-[var(--gray-800)] tabular-nums">
+                    {category.links.length} links
+                  </span>
                 </div>
 
                 <div className="min-w-0">
-                  <div className="divide-y divide-black/8 dark:divide-white/10">
+                  <ul className="flex flex-col gap-0.5">
                     {category.links.map((link) => (
-                      <a
-                        key={link.name}
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group block py-5 no-underline"
-                      >
-                        <div className="grid gap-2 md:grid-cols-[minmax(0,1fr)_240px] md:items-start md:gap-6">
-                          <div className="space-y-2">
-                            <div className="group-hover:text-primary-600 dark:group-hover:text-primary-400 text-xl font-semibold tracking-[-0.03em] text-gray-950 transition-colors dark:text-white">
+                      <li key={link.name}>
+                        <a
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="list-row block no-underline"
+                        >
+                          <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                            <span className="text-[15px] font-medium text-[var(--gray-1200)]">
                               {link.name}
-                            </div>
-                            <p className="max-w-2xl text-sm leading-7 text-gray-600 dark:text-gray-300">
-                              {link.description}
-                            </p>
+                            </span>
+                            <span className="truncate text-[13px] text-[var(--gray-900)]">
+                              {getHostname(link.url)}
+                            </span>
                           </div>
-                          <div className="min-w-0 pt-1 text-sm break-words text-gray-500 md:text-right dark:text-gray-400">
-                            {getHostname(link.url)}
-                          </div>
-                        </div>
-                      </a>
+                          <p className="mt-0.5 text-[14px] leading-relaxed text-[var(--gray-1100)]">
+                            {link.description}
+                          </p>
+                        </a>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               </div>
             </section>

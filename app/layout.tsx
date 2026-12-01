@@ -1,4 +1,5 @@
 import 'css/tailwind.css'
+import 'css/search.css'
 import 'pliny/search/algolia.css'
 import 'remark-github-blockquote-alert/alert.css'
 
@@ -9,7 +10,7 @@ import SectionContainer from '@/components/SectionContainer'
 import Footer from '@/components/Footer'
 import siteMetadata from '@/data/siteMetadata'
 import { ThemeProviders } from './theme-providers'
-import { onest, geistMono } from './fonts'
+import { inter, geistMono } from './fonts'
 import { TranslationProvider } from '@/components/TranslationContext'
 import { Metadata } from 'next'
 import Script from 'next/script'
@@ -72,7 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang={siteMetadata.language}
-      className={`${onest.variable} ${geistMono.variable} scroll-smooth`}
+      className={`${inter.variable} ${geistMono.variable} scroll-smooth`}
       suppressHydrationWarning
     >
       <link
@@ -98,9 +99,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         href={`${basePath}/static/favicons/safari-pinned-tab.svg`}
         color="#5bbad5"
       />
-      <meta name="msapplication-TileColor" content="#000000" />
-      <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff" />
-      <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000" />
+      <meta name="msapplication-TileColor" content="#111110" />
+      <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fdfdfc" />
+      <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111110" />
       <meta name="naver-site-verification" content="0ada425db4e4b9a7c861e8c88c1d48ce70cbfebd" />
       <meta name="google-site-verification" content="ZJthunR7XCOFljAbLghEzFHVvWMx9lS92762coqDCuw" />
       <link rel="alternate" type="application/rss+xml" href={`${basePath}/feed.xml`} />
@@ -108,7 +109,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         src="https://cloud.umami.is/script.js"
         data-website-id="d33b0949-5629-4042-b086-c48f745e636d"
       />
-      <body className="bg-paper text-ink dark:bg-ink dark:text-paper min-h-screen antialiased">
+      <body className="min-h-screen bg-[var(--gray-100)] text-[var(--gray-1200)] antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -146,15 +147,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeProviders>
           <TranslationProvider>
             <Analytics analyticsConfig={siteMetadata.analytics as AnalyticsConfig} />
-            <SectionContainer>
-              <SearchProvider searchConfig={siteMetadata.search as SearchConfig}>
-                <div className="site-shell relative isolate min-h-screen overflow-hidden">
-                  <Header />
-                  <main className="mb-auto pb-12">{children}</main>
-                </div>
-              </SearchProvider>
-              <Footer />
-            </SectionContainer>
+            <SearchProvider searchConfig={siteMetadata.search as SearchConfig}>
+              <div className="site-shell relative isolate flex min-h-screen flex-col overflow-x-clip">
+                <Header />
+                <main className="mb-auto flex-1">
+                  <SectionContainer>{children}</SectionContainer>
+                </main>
+                <Footer />
+              </div>
+            </SearchProvider>
           </TranslationProvider>
         </ThemeProviders>
       </body>

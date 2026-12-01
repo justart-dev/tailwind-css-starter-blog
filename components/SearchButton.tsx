@@ -13,27 +13,27 @@ const SearchButton = () => {
     return (
       <SearchButtonWrapper
         aria-label="Search"
-        className="group inline-flex h-9 w-9 items-center justify-center rounded-full text-gray-500 transition-colors hover:text-gray-950 dark:text-gray-400 dark:hover:text-white"
+        className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-[var(--gray-1000)] transition-colors duration-150 hover:bg-[var(--gray-300)] hover:text-[var(--gray-1200)]"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
           fill="none"
           viewBox="0 0 24 24"
-          strokeWidth={1.5}
+          strokeWidth={1.75}
           stroke="currentColor"
-          className="h-5 w-5"
-          style={{ width: '1.25rem', height: '1.25rem', flexShrink: 0 }}
+          className="h-4 w-4"
+          style={{ width: '1rem', height: '1rem', flexShrink: 0 }}
         >
           <path
             strokeLinecap="round"
             strokeLinejoin="round"
-            d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"
+            d="m21 21-4.35-4.35m0 0A7.5 7.5 0 1 0 6.04 6.04a7.5 7.5 0 0 0 10.61 10.61Z"
           />
         </svg>
       </SearchButtonWrapper>
     )
   }
-  return null // 검색 기능이 비활성화되어 있을 때 null 반환
+  return null
 }
 
 export default SearchButton
