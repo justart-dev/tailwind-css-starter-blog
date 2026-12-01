@@ -73,12 +73,12 @@ const MobileNav = () => {
             leaveTo="opacity-0 -translate-y-2"
             unmount={false}
           >
-            <DialogPanel className="fixed inset-x-0 top-0 z-70 border-b border-[var(--gray-400)] bg-[var(--gray-100)] px-6 pt-3 pb-6 shadow-lg">
-              <div className="flex h-11 items-center justify-between">
+            <DialogPanel className="fixed inset-0 z-70 flex flex-col bg-[var(--gray-100)] px-6 pt-3 pb-8">
+              <div className="flex h-11 shrink-0 items-center justify-between">
                 <Link
                   href="/"
                   onClick={onToggleNav}
-                  className="text-[15px] font-medium tracking-[-0.015em] text-[var(--gray-1200)]"
+                  className="text-[16px] font-medium tracking-[-0.015em] text-[var(--gray-1200)]"
                 >
                   Justart-dev
                 </Link>
@@ -95,7 +95,7 @@ const MobileNav = () => {
                     strokeWidth="1.75"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="h-4 w-4"
+                    className="h-[18px] w-[18px]"
                   >
                     <line x1="18" y1="6" x2="6" y2="18" />
                     <line x1="6" y1="6" x2="18" y2="18" />
@@ -103,12 +103,15 @@ const MobileNav = () => {
                 </button>
               </div>
 
-              <nav ref={navRef} className="mt-3 flex flex-col gap-0.5">
+              <nav
+                ref={navRef}
+                className="mt-4 flex flex-1 flex-col justify-center gap-1.5 overflow-y-auto"
+              >
                 {headerNavLinks.map((link) => (
                   <Link
                     key={link.title}
                     href={link.href}
-                    className="list-row text-[15px] font-medium text-[var(--gray-1200)]"
+                    className="flex w-full items-center justify-center rounded-lg px-3 py-[14px] text-center text-[22px] font-medium tracking-[-0.02em] text-[var(--gray-1200)] transition-colors duration-150 hover:bg-[var(--gray-300)]"
                     onClick={onToggleNav}
                   >
                     {link.title}
@@ -116,7 +119,7 @@ const MobileNav = () => {
                 ))}
               </nav>
 
-              <div className="mt-4 flex items-center justify-between border-t border-[var(--gray-400)] pt-4 text-[13px] text-[var(--gray-1000)]">
+              <div className="mt-6 flex shrink-0 items-center justify-between border-t border-[var(--gray-400)] pt-5 text-[14px] text-[var(--gray-1000)]">
                 <span>Language</span>
                 <LanguageSelector />
               </div>
