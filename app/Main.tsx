@@ -19,16 +19,18 @@ function formatCompactDate(dateString: string) {
 export default function Home({ posts }: MainProps) {
   const recentPosts = posts.slice(0, 5)
   const personalProjects =
-    categories.find((category) => category.title === '내가 만든 장난감들')?.links ?? []
+    categories.find((category) => category.title === '토이 프로젝트')?.links ?? []
 
   return (
     <div className="pt-12 pb-4 sm:pt-20">
       {/* Identity */}
       <header>
         <h1 className="text-[16px] font-medium tracking-[-0.015em] text-[var(--gray-1200)]">
-          Justart-dev archive
+          Justart
         </h1>
-        <p className="mt-0.5 text-[15px] text-[var(--gray-1000)]">Web Developer</p>
+        <p className="mt-0.5 text-[15px] text-[var(--gray-1000)]">
+          Web Developer · Product Engineer
+        </p>
       </header>
 
       {/* Today / Intro */}
@@ -40,10 +42,7 @@ export default function Home({ posts }: MainProps) {
             개발과 인프라, 아키텍처와 프로젝트 회고까지 그 과정에서 남은 흔적을 모아둔 작은
             아카이브입니다.
           </p>
-          <p>
-            함께 하면 즐거운 개발자가 되고 싶은 Justart입니다. 요즘은 새 오픈웨이트 모델 나오면
-            커맨드코드에 물려보는 게 낙이에요.
-          </p>
+          <p>요즘은 새 오픈웨이트 모델 나오면 커맨드코드에 물려보는 게 낙이에요.</p>
         </div>
       </section>
 

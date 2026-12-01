@@ -96,14 +96,19 @@ export const categories = [
         description: '자바스크립트 기반의 강력하고 가벼운 애니메이션 동력원',
       },
       {
+        name: 'ThreeUI',
+        url: 'https://threeui.com/browse?sort=recent',
+        description: 'Three.js로 만든 섹션·랜딩 페이지·배경·3D 에셋을 모은 컴포넌트 라이브러리',
+      },
+      {
+        name: 'Better Auth',
+        url: 'https://better-auth.com/',
+        description: 'OAuth·세션·2FA까지 직접 구현 없이 붙이는 TypeScript 인증 프레임워크',
+      },
+      {
         name: 'React Email',
         url: 'https://react.email/',
         description: 'React 환경에서 현대적인 이메일 템플릿을 개발하는 표준 도구',
-      },
-      {
-        name: 'React Suite',
-        url: 'https://www.rsuitejs.com/',
-        description: 'React 기반의 기업용 UI 컴포넌트 라이브러리',
       },
       {
         name: 'Driver.js',
@@ -130,16 +135,6 @@ export const categories = [
         name: 'Screenshots Pro',
         url: 'https://screenshots.pro/',
         description: '앱 스토어 등록용 고퀄리티 스크린샷 홍보 이미지 제작',
-      },
-      {
-        name: 'Privacy Policy Gen',
-        url: 'https://app-privacy-policy-generator.firebaseapp.com/',
-        description: '복잡한 앱 개인정보 처리방침을 간편하게 생성',
-      },
-      {
-        name: 'Dub',
-        url: 'https://dub.co/',
-        description: '간편한 URL 줄이기 서비스',
       },
     ],
   },
@@ -171,6 +166,23 @@ export const categories = [
         name: 'Microsoft Clarity',
         url: 'https://clarity.microsoft.com/',
         description: '사용자의 행동을 히트맵과 녹화로 확인하는 UX 분석 도구',
+      },
+    ],
+  },
+  {
+    title: '학습 자료',
+    description: '개념을 단계적으로 익히는 인터랙티브 강의와 튜토리얼',
+    links: [
+      {
+        name: 'Design to Scale',
+        url: 'https://designed-to-scale.vercel.app/',
+        description:
+          '로드밸런싱·캐싱·샤딩·합의·큐를 애니메이션 다이어그램으로 익히는 인터랙티브 시스템 디자인 코스',
+      },
+      {
+        name: 'Claude FDE Path',
+        url: 'https://anthropic-partners.skilljar.com/path/claude-fde',
+        description: 'Anthropic 파트너용 Claude FDE 학습 경로',
       },
     ],
   },
@@ -219,10 +231,31 @@ export const categories = [
         url: 'https://www.tasteskill.dev/',
         description: 'AI 코딩 에이전트에게 디자인 감각을 주는 SKILL.md 프레임워크',
       },
+      {
+        name: 'Inspo MCP',
+        url: 'https://inspomcp.dev/',
+        description: '좋은 웹사이트를 에이전트의 디자인 레퍼런스로 연결하는 MCP',
+      },
+      {
+        name: 'Antigravity Game Studios',
+        url: 'https://github.com/aziib/gemini-antigravity-game-studios',
+        description: 'Gemini·Antigravity에서 게임을 만드는 49개 에이전트·78개 스킬 모음',
+      },
+      {
+        name: 'Fire Your SEO Agency',
+        url: 'https://github.com/leopard627/fire-your-seo-agency',
+        description: 'SEO·AEO·GEO·네이버 AI 브리핑까지 진단하고 고치는 Claude Code 스킬',
+      },
+      {
+        name: 'Expect',
+        url: 'https://github.com/millionco/expect',
+        description:
+          '에이전트가 만든 변경을 실제 브라우저에서 돌려 성능·보안·깨진 UI까지 검증하는 스킬',
+      },
     ],
   },
   {
-    title: '내가 만든 장난감들',
+    title: '토이 프로젝트',
     description: '가볍게 시작해서 꾸준히 다듬어온 개인 프로젝트 모음',
     links: [
       {
@@ -238,12 +271,12 @@ export const categories = [
       {
         name: 'Patch Log',
         url: 'https://patchlog.vercel.app',
-        description: '해외 스팀 게임의 패치 내역을 한글로 번역하여 제공',
+        description: '해외 스팀 게임의 패치 노트를 자동 수집·번역해 한글로 보여주는 웹 서비스',
       },
       {
         name: 'Taillog',
         url: 'https://chromewebstore.google.com/detail/taillog-console-network-l/nomgkaaaojblgcgkmiepaaggbfpeeobm?authuser=0&hl=ko',
-        description: '브라우저 콘솔에서 네트워크 요청을 확인할 수 있는 툴',
+        description: '개발자 도구 없이 콘솔·네트워크 로그를 바로 확인하는 크롬 익스텐션',
       },
       {
         name: 'Clip Memo',

@@ -9,9 +9,15 @@ export const metadata = genPageMetadata({
   path: '/myPicks',
 })
 
-function getHostname(url: string) {
+function getSourceLabel(url: string) {
   try {
-    return new URL(url).hostname.replace(/^www\./, '')
+    const parsed = new URL(url)
+    const host = parsed.hostname.replace(/^www\./, '')
+    if (host === 'github.com') {
+      const repoPath = parsed.pathname.replace(/^\/|\/$/g, '')
+      return repoPath ? `@${repoPath}` : host
+    }
+    return host
   } catch {
     return url
   }
@@ -118,7 +124,7 @@ export default function LinkCollection() {
                               {link.name}
                             </span>
                             <span className="truncate text-[13px] text-[var(--gray-900)]">
-                              {getHostname(link.url)}
+                              {getSourceLabel(link.url)}
                             </span>
                           </div>
                           <p className="mt-0.5 text-[14px] leading-relaxed text-[var(--gray-1100)]">
