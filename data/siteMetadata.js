@@ -18,7 +18,7 @@ const siteMetadata = {
   youtube: '',
   linkedin: '',
   threads: 'https://www.threads.com/@d.g_justart?igshid=NTc4MTIwNjQ2YQ==',
-  instagram: '',
+  instagram: 'https://www.instagram.com/d.g_justart/',
   medium: '',
   bluesky: '',
   notion: 'https://www.notion.so/parklego/Justart-dev-95a04974aa47476e9930ba3b214441a8',

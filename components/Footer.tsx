@@ -7,19 +7,18 @@ export default function Footer() {
       <div className="mx-auto w-full max-w-[688px] px-6">
         <div className="border-t border-[var(--gray-400)] pt-8">
           <p className="text-[14px] leading-relaxed text-[var(--gray-1100)]">
-            코드는{' '}
             <Link href={siteMetadata.github} className="inline-link">
               GitHub
             </Link>
-            에서, 가벼운 잡담은{' '}
+            에 코드를,{' '}
             <Link href={siteMetadata.threads} className="inline-link">
               Threads
             </Link>
-            에서 볼 수 있고,{' '}
-            <a href={`mailto:${siteMetadata.email}`} className="inline-link">
-              Email
-            </a>
-            로 연락할 수 있습니다.
+            에 잡담을,{' '}
+            <Link href={siteMetadata.instagram} className="inline-link">
+              Instagram
+            </Link>
+            에 일상을 남기고 있습니다.
           </p>
 
           <div className="mt-5 flex items-center justify-between gap-4 text-[13px] text-[var(--gray-1000)]">

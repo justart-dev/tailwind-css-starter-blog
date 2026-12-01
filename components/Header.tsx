@@ -30,7 +30,7 @@ const Header = () => {
           aria-label={`${siteMetadata.headerTitle} home`}
           className="shrink-0 text-[15px] font-medium tracking-[-0.015em] text-[var(--gray-1200)] transition-opacity duration-150 hover:opacity-75"
         >
-          Justart
+          Justart-dev
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-1 sm:flex">

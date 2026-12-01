@@ -140,6 +140,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               alternateName: ['justart-dev', 'Justart-dev'],
               url: siteUrl,
               jobTitle: 'Web Developer',
+              hasOccupation: {
+                '@type': 'Occupation',
+                name: 'Product Engineer',
+              },
               sameAs,
             }),
           }}

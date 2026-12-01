@@ -80,7 +80,7 @@ const MobileNav = () => {
                   onClick={onToggleNav}
                   className="text-[15px] font-medium tracking-[-0.015em] text-[var(--gray-1200)]"
                 >
-                  Justart
+                  Justart-dev
                 </Link>
                 <button
                   className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-[var(--gray-1100)] transition-colors duration-150 hover:bg-[var(--gray-300)] hover:text-[var(--gray-1200)]"
