@@ -252,6 +252,11 @@ export const categories = [
         description:
           '에이전트가 만든 변경을 실제 브라우저에서 돌려 성능·보안·깨진 UI까지 검증하는 스킬',
       },
+      {
+        name: 'Pixelcore',
+        url: 'https://github.com/xikhar/pixelcore',
+        description: '픽셀아트 게임과 루프 애니메이션을 만드는 에이전트 스킬',
+      },
     ],
   },
   {
