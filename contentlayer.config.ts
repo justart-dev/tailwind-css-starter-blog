@@ -114,31 +114,64 @@ export const Blog = defineDocumentType(() => ({
     ...computedFields,
     structuredData: {
       type: 'json',
-      resolve: (doc) => ({
-        '@context': 'https://schema.org',
-        '@type': 'BlogPosting',
-        headline: doc.title,
-        datePublished: doc.date,
-        dateModified: doc.lastmod || doc.date,
-        description: doc.summary,
-        image: doc.images ? doc.images[0] : siteMetadata.socialBanner,
-        url: `${siteMetadata.siteUrl}/${doc._raw.flattenedPath}`,
-        mainEntityOfPage: {
-          '@type': 'WebPage',
-          '@id': `${siteMetadata.siteUrl}/${doc._raw.flattenedPath}`,
-        },
-        author: {
-          '@type': 'Person',
-          name: siteMetadata.author,
-          url: siteMetadata.siteUrl,
-        },
-        publisher: {
-          '@type': 'Person',
-          name: siteMetadata.author,
-          url: siteMetadata.siteUrl,
-        },
-        inLanguage: siteMetadata.language,
-      }),
+      resolve: (doc) => {
+        const rawImage = Array.isArray(doc.images)
+          ? doc.images[0]
+          : typeof doc.images === 'string'
+            ? doc.images
+            : siteMetadata.socialBanner
+        const imageUrl =
+          rawImage && rawImage.startsWith('http')
+            ? rawImage
+            : `${siteMetadata.siteUrl}${rawImage || siteMetadata.socialBanner}`
+        const plainWordCount = doc.body.raw
+          .replace(/```[\s\S]*?```/g, ' ')
+          .replace(/[#>*_`~\-[\]()]/g, ' ')
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean).length
+
+        const tags = doc.tags ? Array.from(doc.tags as Iterable<string>) : []
+
+        return {
+          '@context': 'https://schema.org',
+          '@type': 'BlogPosting',
+          '@id': `${siteMetadata.siteUrl}/${doc._raw.flattenedPath}#article`,
+          headline: doc.title,
+          datePublished: doc.date,
+          dateModified: doc.lastmod || doc.date,
+          description: doc.summary,
+          image: imageUrl,
+          url: `${siteMetadata.siteUrl}/${doc._raw.flattenedPath}`,
+          mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': `${siteMetadata.siteUrl}/${doc._raw.flattenedPath}`,
+          },
+          isPartOf: {
+            '@id': `${siteMetadata.siteUrl}#website`,
+          },
+          author: {
+            '@type': 'Person',
+            '@id': `${siteMetadata.siteUrl}#publisher`,
+            name: siteMetadata.author,
+            url: siteMetadata.siteUrl,
+          },
+          publisher: {
+            '@type': 'Person',
+            '@id': `${siteMetadata.siteUrl}#publisher`,
+            name: siteMetadata.author,
+            url: siteMetadata.siteUrl,
+          },
+          ...(tags.length > 0
+            ? {
+                keywords: tags,
+                articleSection: tags[0],
+              }
+            : {}),
+          wordCount: plainWordCount,
+          inLanguage: siteMetadata.language,
+        }
+      },
     },
   },
 }))

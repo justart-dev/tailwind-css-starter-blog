@@ -139,6 +139,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               name: siteMetadata.author,
               alternateName: ['justart-dev', 'Justart-dev'],
               url: siteUrl,
+              image: `${siteUrl}${siteMetadata.siteLogo}`,
               jobTitle: 'Web Developer',
               hasOccupation: {
                 '@type': 'Occupation',

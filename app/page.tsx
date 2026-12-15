@@ -9,6 +9,12 @@ export const metadata = genPageMetadata({
   description:
     'React, Next.js, TypeScript, 인프라, 아키텍처, 프로젝트 회고를 기록하는 개인 개발 블로그입니다.',
   path: '/',
+  markdownPath: '/index.md',
+  alternates: {
+    types: {
+      'application/rss+xml': `${siteMetadata.siteUrl}/feed.xml`,
+    },
+  },
 })
 
 export default async function Page() {

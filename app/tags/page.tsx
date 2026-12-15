@@ -9,6 +9,7 @@ export const metadata = genPageMetadata({
   title: 'Tags',
   description: '블로그에서 다루는 주제를 태그별로 모아볼 수 있는 Justart-dev 태그 인덱스.',
   path: '/tags',
+  markdownPath: '/tags.md',
 })
 
 export default async function Page() {

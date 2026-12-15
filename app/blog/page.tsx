@@ -11,6 +11,7 @@ export const metadata = genPageMetadata({
   title: 'Blog',
   description: 'React, Next.js, 아키텍처, 인프라, 프로젝트 경험을 기록한 Justart-dev 글 아카이브.',
   path: '/blog',
+  markdownPath: '/blog.md',
 })
 
 export default async function BlogPage(props: { searchParams: Promise<{ page: string }> }) {

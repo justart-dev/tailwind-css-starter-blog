@@ -6,6 +6,7 @@ interface PageSEOProps {
   description?: string
   image?: string
   path?: string
+  markdownPath?: string
   type?: 'website' | 'article'
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   [key: string]: any
@@ -27,12 +28,18 @@ export function genPageMetadata({
   description,
   image,
   path = '/',
+  markdownPath,
   type = 'website',
   ...rest
 }: PageSEOProps): Metadata {
+  const { alternates: restAlternates, ...otherRest } = rest
   const canonical = buildCanonicalUrl(path)
   const ogImage = ogImageEntry(image)
   const shareTitle = title === siteMetadata.title ? title : `${title} | ${siteMetadata.headerTitle}`
+  const alternateTypes = {
+    ...(markdownPath ? { 'text/markdown': buildCanonicalUrl(markdownPath) } : {}),
+    ...(restAlternates?.types ?? {}),
+  }
 
   return {
     title,
@@ -40,6 +47,8 @@ export function genPageMetadata({
     keywords: siteMetadata.keywords,
     alternates: {
       canonical,
+      ...restAlternates,
+      ...(Object.keys(alternateTypes).length > 0 ? { types: alternateTypes } : {}),
     },
     openGraph: {
       title: shareTitle,
@@ -56,6 +65,6 @@ export function genPageMetadata({
       card: 'summary_large_image',
       images: [ogImage.url],
     },
-    ...rest,
+    ...otherRest,
   }
 }

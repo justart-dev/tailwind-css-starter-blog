@@ -53,8 +53,12 @@ export async function generateMetadata(props: {
   return {
     title: post.title,
     description: post.summary,
+    keywords: post.tags && post.tags.length > 0 ? post.tags : siteMetadata.keywords,
     alternates: {
       canonical: buildCanonicalUrl(`/blog/${slug}`),
+      types: {
+        'text/markdown': `${siteMetadata.siteUrl}/blog/${slug}.md`,
+      },
     },
     openGraph: {
       title: post.title,
@@ -67,6 +71,12 @@ export async function generateMetadata(props: {
       url: `${siteMetadata.siteUrl}/blog/${slug}`,
       images: ogImages,
       authors: authors.length > 0 ? authors : [siteMetadata.author],
+      ...(post.tags && post.tags.length > 0
+        ? {
+            tags: post.tags,
+            section: post.tags[0],
+          }
+        : {}),
     },
     twitter: {
       card: 'summary_large_image',
@@ -100,13 +110,29 @@ export default async function Page(props: { params: Promise<{ slug: string[] }> 
     return coreContent(authorResults as Authors)
   })
   const mainContent = coreContent(post)
-  const jsonLd = post.structuredData
-  jsonLd['author'] = authorDetails.map((author) => {
-    return {
-      '@type': 'Person',
-      name: author.name,
-    }
-  })
+  const jsonLd = {
+    ...post.structuredData,
+    ...(post.tags && post.tags.length > 0
+      ? {
+          keywords: post.tags,
+          articleSection: post.tags[0],
+        }
+      : {}),
+    author: authorDetails.map((author) =>
+      author.name === siteMetadata.author
+        ? {
+            '@type': 'Person',
+            '@id': `${siteMetadata.siteUrl}#publisher`,
+            name: author.name,
+            url: siteMetadata.siteUrl,
+          }
+        : {
+            '@type': 'Person',
+            name: author.name,
+            ...(author.github ? { sameAs: [author.github] } : {}),
+          }
+    ),
+  }
 
   const Layout = layouts[post.layout || defaultLayout]
 

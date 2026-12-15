@@ -16,7 +16,7 @@
     "snapshot": "node ./scripts/seo-snapshot.mjs",
     "cf:build": "EXPORT=true UNOPTIMIZED=true pnpm build",
     "cf:deploy": "wrangler pages deploy out --project-name=justart-dev",
-    "cf": "pnpm cf:build && pnpm cf:deploy"
+    "cf": "pnpm cf:build && pnpm cf:deploy && (pnpm indexnow || echo 'IndexNow submit skipped')"
   },
   "dependencies": {
     "@headlessui/react": "2.2.0",
