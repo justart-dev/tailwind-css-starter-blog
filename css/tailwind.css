@@ -92,6 +92,7 @@
   html {
     color-scheme: light dark;
     scroll-behavior: smooth;
+    scrollbar-gutter: stable;
   }
 
   body {
