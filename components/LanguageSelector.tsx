@@ -10,7 +10,11 @@ const languages: { code: SupportedLanguage; label: string; short: string }[] = [
   { code: 'ja', label: '日本語', short: 'JA' },
 ]
 
-const LanguageSelector = () => {
+interface LanguageSelectorProps {
+  direction?: 'down' | 'up'
+}
+
+const LanguageSelector = ({ direction = 'down' }: LanguageSelectorProps) => {
   const [mounted, setMounted] = useState(false)
   const { currentLang, isTranslating, progress, setLanguage } = useTranslation()
 
@@ -46,7 +50,13 @@ const LanguageSelector = () => {
           leaveFrom="transform opacity-100 scale-100"
           leaveTo="transform opacity-0 scale-95"
         >
-          <MenuItems className="ds-menu absolute right-0 z-50 mt-2 w-32 origin-top-right rounded-lg p-1 focus:outline-hidden">
+          <MenuItems
+            className={`ds-menu absolute right-0 z-50 w-32 rounded-lg p-1 focus:outline-hidden ${
+              direction === 'up'
+                ? 'bottom-full mb-2 origin-bottom-right'
+                : 'top-full mt-2 origin-top-right'
+            }`}
+          >
             {languages.map((lang) => (
               <MenuItem key={lang.code}>
                 {({ focus }) => (

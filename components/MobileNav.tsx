@@ -119,7 +119,7 @@ const MobileNav = () => {
 
             <div className="mt-6 flex shrink-0 items-center justify-between border-t border-[var(--gray-400)] pt-5 text-[14px] text-[var(--gray-1000)]">
               <span>Language</span>
-              <LanguageSelector />
+              <LanguageSelector direction="up" />
             </div>
           </div>,
           document.body
