@@ -72,8 +72,8 @@ export default function LinkCollection() {
             My Picks
             <span className="sr-only"> 추천 링크 모음</span>
           </h1>
-          <p className="mt-2 text-[15px] leading-relaxed text-[var(--gray-1100)]">
-            작업하다가 자주 다시 찾게 되는 링크들만 조용히 모아둔 개인 컬렉션입니다.
+          <p className="mt-1.5 text-[15px] text-[var(--gray-1000)]">
+            Bookmarks worth keeping around.
           </p>
         </header>
 

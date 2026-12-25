@@ -81,7 +81,7 @@ function Pagination({ totalPages, currentPage }: PaginationProps) {
 export default function ListLayoutWithTags({
   posts,
   title,
-  description = '개발 과정에서 마주친 고민과 작은 배움, 프로젝트의 흐름을 차분히 기록합니다.',
+  description = "A growing shelf of things I've built and learned.",
   totalPostCount,
   initialDisplayPosts = [],
   pagination,
@@ -101,7 +101,7 @@ export default function ListLayoutWithTags({
         <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-[var(--gray-1200)] sm:text-[24px]">
           {title}
         </h1>
-        <p className="mt-2 text-[15px] leading-relaxed text-[var(--gray-1100)]">{description}</p>
+        <p className="mt-1.5 text-[15px] text-[var(--gray-1000)]">{description}</p>
       </header>
 
       {/* Topic Filter Strip (wraps so every topic stays visible without horizontal scroll) */}

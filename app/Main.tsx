@@ -37,12 +37,11 @@ export default function Home({ posts }: MainProps) {
       <section className="mt-12 sm:mt-16">
         <h2 className="text-[15px] font-medium text-[var(--gray-1200)]">Intro</h2>
         <div className="mt-4 space-y-4 text-[15px] leading-[1.7] text-[var(--gray-1100)]">
+          <p>어라, 여긴 어떻게 찾으셨어요?</p>
           <p>
-            숨겨놓았는데, 잘 찾으셨네요. 여기는 개발하며 마주한 고민과 생각, 코드부터 삽질, 웹
-            개발과 인프라, 아키텍처와 프로젝트 회고까지 그 과정에서 남은 흔적을 모아둔 작은
-            아카이브입니다.
+            여기는 개발하며 마주한 고민과 생각, 코드와 삽질, 웹 개발과 인프라, 아키텍처와 프로젝트
+            회고까지 그 과정에서 남은 기록을 모아 둔 곳입니다.
           </p>
-          <p>요즘은 새 오픈웨이트 모델 나오면 커맨드코드에 물려보는 게 낙이에요.</p>
         </div>
       </section>
 

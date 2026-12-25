@@ -20,6 +20,7 @@ This page does not exist on Justart-dev Blog, a Korean-language personal develop
 ## Where to look next
 
 - [llms.txt](/llms.txt) - site guide for AI agents
+- [About](/about.md) - what I'm doing now and current dev setup
 - [Blog index](/blog.md) - all posts as markdown
 - [My Picks](/myPicks.md) - curated developer/AI links and personal projects
 - [Tags index](/tags.md) - posts grouped by topic
@@ -75,7 +76,7 @@ function quality(entries, mediaType) {
 function mdPathFor(pathname) {
   const p = pathname.replace(/\/+$/, '') || '/'
   if (p === '/') return '/index.md'
-  if (p === '/blog' || p === '/tags') return `${p}.md`
+  if (p === '/about' || p === '/blog' || p === '/tags') return `${p}.md`
   if (p === '/myPicks' || p.toLowerCase() === '/mypicks') return '/myPicks.md'
   if (/^\/blog\/(?!page\/)[^/]+\/[^/]+$/.test(p)) return `${p}.md`
   return null

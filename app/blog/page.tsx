@@ -64,7 +64,7 @@ export default async function BlogPage(props: { searchParams: Promise<{ page: st
         pagination={pagination}
         title="Blog"
         eyebrow="Writing archive"
-        description={collectionDescription}
+        description="A growing shelf of things I've built and learned."
       />
     </>
   )

@@ -53,9 +53,7 @@ export default async function Page() {
           <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-[var(--gray-1200)] sm:text-[24px]">
             Tags
           </h1>
-          <p className="mt-2 text-[15px] leading-relaxed text-[var(--gray-1100)]">
-            블로그에서 다루는 주제를 태그 기준으로 모아봅니다.
-          </p>
+          <p className="mt-1.5 text-[15px] text-[var(--gray-1000)]">Every post, sorted by topic.</p>
         </header>
 
         <section className="mt-6">

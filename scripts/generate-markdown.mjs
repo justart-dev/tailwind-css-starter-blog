@@ -4,6 +4,7 @@ import { slug } from 'github-slugger'
 import siteMetadata from '../data/siteMetadata.js'
 import tagData from '../app/tag-data.json' with { type: 'json' }
 import { categories } from '../app/myPicks/linkData.ts'
+import { aboutSubtitle, devSetup, nowItems } from '../app/about/aboutData.ts'
 import { allBlogs } from '../.contentlayer/generated/index.mjs'
 import { sortPosts } from 'pliny/utils/contentlayer.js'
 
@@ -67,10 +68,29 @@ ${publishPosts.map(postLink).join('\n')}
 
 ## Site
 
+- [About](${siteUrl}/about.md): what I'm doing now and my current dev setup
 - [Blog index](${siteUrl}/blog.md): all posts, newest first
 - [My Picks](${siteUrl}/myPicks.md): curated design, frontend, and AI tools plus personal projects
 - [Tags index](${siteUrl}/tags.md): all posts grouped by topic
 - [Home](${siteUrl}/index.md): site overview
+`
+}
+
+function generateAboutMarkdown() {
+  const nowLines = nowItems.map((item) => `- ${item}`).join('\n')
+  const setupLines = devSetup.map((item) => `- ${item.label}: ${item.value}`).join('\n')
+
+  return `# About
+
+> ${aboutSubtitle} (${siteUrl}/about)
+
+## Now
+
+${nowLines}
+
+## Setup
+
+${setupLines}
 `
 }
 
@@ -148,6 +168,7 @@ ${publishPosts.map(postLink).join('\n')}
 
 ## Site
 
+- [About](${siteUrl}/about.md): what I'm doing now and my current dev setup
 - [Blog index](${siteUrl}/blog.md): all posts, newest first
 - [My Picks](${siteUrl}/myPicks.md): curated design, frontend, and AI tools plus personal projects by Justart
 - [Tags index](${siteUrl}/tags.md): all posts grouped by topic (${tags.join(', ')})
@@ -183,13 +204,14 @@ const generateMarkdown = () => {
     write(`${post.path}.md`, generatePostMarkdown(post))
   }
   write('index.md', generateIndexMarkdown())
+  write('about.md', generateAboutMarkdown())
   write('blog.md', generateBlogMarkdown())
   write('myPicks.md', generateMyPicksMarkdown())
   write('tags.md', generateTagsMarkdown())
   write('llms.txt', generateLlmsTxt())
   write('llms-full.txt', generateLlmsFullTxt())
   console.log(
-    `Agent files generated: ${publishPosts.length} post .md files, index.md, blog.md, myPicks.md, tags.md, llms.txt, llms-full.txt`
+    `Agent files generated: ${publishPosts.length} post .md files, index.md, about.md, blog.md, myPicks.md, tags.md, llms.txt, llms-full.txt`
   )
 }
 export default generateMarkdown

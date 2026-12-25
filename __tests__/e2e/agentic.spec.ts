@@ -29,10 +29,11 @@ test('홈 화면의 raw HTML 텍스트가 500자 이상이어야 한다.', async
   expect(text.length).toBeGreaterThanOrEqual(500)
 })
 
-test('제거된 신뢰 페이지(/about 등)는 404로 응답해야 한다.', async ({ page }) => {
+test('/about 페이지가 200으로 응답하고 About 제목을 표시해야 한다.', async ({ page }) => {
   const response = await page.goto(`${startUrl}/about`)
 
-  expect(response?.status()).toBe(404)
+  expect(response?.status()).toBe(200)
+  await expect(page.getByRole('heading', { name: 'About', level: 1 })).toBeVisible()
 })
 
 test('존재하지 않는 경로는 404로 응답하고 안내 링크(Blog 등)를 제공해야 한다.', async ({
