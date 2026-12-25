@@ -64,6 +64,11 @@ export const categories = [
         url: 'https://60fps.design/',
         description: '부드러운 인터랙션과 애니메이션 중심의 디자인 레퍼런스',
       },
+      {
+        name: 'Inspicado',
+        url: 'https://inspicado.com/',
+        description: '모바일 앱 화면·유저 플로우·웹·광고 레퍼런스와 성과 데이터를 모은 플랫폼',
+      },
     ],
   },
   {
