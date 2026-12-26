@@ -262,6 +262,11 @@ export const categories = [
         url: 'https://github.com/xikhar/pixelcore',
         description: '픽셀아트 게임과 루프 애니메이션을 만드는 에이전트 스킬',
       },
+      {
+        name: 'ibelick/skills',
+        url: 'https://github.com/ibelick/skills',
+        description: 'UI 점검·디자인 추출·목업·영상까지 담은 에이전트용 디자인 스킬 모음',
+      },
     ],
   },
   {
