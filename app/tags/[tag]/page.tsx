@@ -8,8 +8,6 @@ import { genPageMetadata, buildCanonicalUrl } from 'app/seo'
 import { Metadata } from 'next'
 import { jsonLdScript } from 'lib/jsonLd'
 
-const POSTS_PER_PAGE = 5
-
 export async function generateMetadata(props: {
   params: Promise<{ tag: string }>
 }): Promise<Metadata> {
@@ -44,12 +42,6 @@ export default async function TagPage(props: { params: Promise<{ tag: string }> 
   const filteredPosts = allCoreContent(
     sortPosts(allBlogs.filter((post) => post.tags && post.tags.map((t) => slug(t)).includes(tag)))
   )
-  const totalPages = Math.ceil(filteredPosts.length / POSTS_PER_PAGE)
-  const initialDisplayPosts = filteredPosts.slice(0, POSTS_PER_PAGE)
-  const pagination = {
-    currentPage: 1,
-    totalPages: totalPages,
-  }
   const collectionDescription = `${title} 관련 글과 기록을 한곳에 모아둔 태그 아카이브입니다.`
 
   return (
@@ -70,7 +62,7 @@ export default async function TagPage(props: { params: Promise<{ tag: string }> 
             },
             mainEntity: {
               '@type': 'ItemList',
-              itemListElement: initialDisplayPosts.slice(0, 10).map((post, index) => ({
+              itemListElement: filteredPosts.slice(0, 10).map((post, index) => ({
                 '@type': 'ListItem',
                 position: index + 1,
                 url: `${siteMetadata.siteUrl}/${post.path}`,
@@ -84,8 +76,6 @@ export default async function TagPage(props: { params: Promise<{ tag: string }> 
       <ListLayout
         posts={filteredPosts}
         totalPostCount={totalPostCount}
-        initialDisplayPosts={initialDisplayPosts}
-        pagination={pagination}
         title={`${title} 관련 글`}
         eyebrow="Tag archive"
         description={collectionDescription}

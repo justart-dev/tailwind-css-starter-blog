@@ -64,18 +64,3 @@ test('다크 모드 테마로 전환 이후에도 계속 테마가 유지되어�
     expect(isDarkMode).toBeTruthy()
   })
 })
-
-test('로그인 필드가 모두 채워졌을 때, 로그인 버튼이 활성화 된다.', async ({ page }) => {
-  const startUrl = 'https://nid.naver.com/nidlogin.login?mode=form&url=https://www.naver.com/'
-  const loginButton = page.locator('[id="log.login"]')
-
-  await page.goto(startUrl)
-
-  await expect(loginButton).toHaveClass(/off/)
-
-  await page.locator('input#id').fill('testId')
-
-  await page.locator('input#pw').fill('testPassword')
-
-  await expect(loginButton).not.toHaveClass(/off/)
-})

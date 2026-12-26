@@ -40,13 +40,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: siteLastModified,
   }))
 
-  const tagPageRoutes = Object.entries(tagCounts).flatMap(([tag, postCount]) => {
-    const totalPages = Math.ceil(postCount / postsPerPage)
-    return Array.from({ length: Math.max(totalPages - 1, 0) }, (_, index) => ({
-      url: `${siteUrl}/tags/${encodeURIComponent(tag)}/page/${index + 2}`,
-      lastModified: siteLastModified,
-    }))
-  })
-
-  return [...routes, ...blogPageRoutes, ...tagRoutes, ...tagPageRoutes, ...blogRoutes]
+  return [...routes, ...blogPageRoutes, ...tagRoutes, ...blogRoutes]
 }

@@ -3,7 +3,6 @@ import 'css/search.css'
 import 'pliny/search/algolia.css'
 import 'remark-github-blockquote-alert/alert.css'
 
-import { Analytics, AnalyticsConfig } from 'pliny/analytics'
 import { SearchProvider, SearchConfig } from 'pliny/search'
 import Header from '@/components/Header'
 import SectionContainer from '@/components/SectionContainer'
@@ -151,7 +150,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <ThemeProviders>
           <TranslationProvider>
-            <Analytics analyticsConfig={siteMetadata.analytics as AnalyticsConfig} />
             <SearchProvider searchConfig={siteMetadata.search as SearchConfig}>
               <div className="site-shell relative isolate flex min-h-screen flex-col overflow-x-clip">
                 <Header />

@@ -11,7 +11,7 @@ test('홈 화면의 raw HTML에 h1 제목이 존재해야 한다.', async ({ pag
 
   expect(response?.status()).toBe(200)
 
-  const h1 = page.getByRole('heading', { name: 'Justart-dev archive', level: 1 })
+  const h1 = page.getByRole('heading', { name: 'Justart', level: 1 })
   await expect(h1).toBeVisible()
 })
 
