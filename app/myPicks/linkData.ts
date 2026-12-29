@@ -222,6 +222,11 @@ export const categories = [
     description: 'AI 에이전트, 코딩 도구, 벤치마크 플랫폼까지 — 실무 적용부터 트렌드 파악까지',
     links: [
       {
+        name: 'Social Bench',
+        url: 'https://social-bench.com/ko',
+        description: '실제 사용 후기로 AI 모델의 실사용 순위를 매기는 벤치마크 플랫폼',
+      },
+      {
         name: 'Arena',
         url: 'https://arena.ai/leaderboard',
         description: '실사용자 선호도 기반으로 AI 에이전트 성능을 비교하고 순위를 확인하는 플랫폼',
