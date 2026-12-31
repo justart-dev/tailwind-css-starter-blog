@@ -253,20 +253,9 @@ export const categories = [
         description: '좋은 웹사이트를 에이전트의 디자인 레퍼런스로 연결하는 MCP',
       },
       {
-        name: 'Antigravity Game Studios',
-        url: 'https://github.com/aziib/gemini-antigravity-game-studios',
-        description: 'Gemini·Antigravity에서 게임을 만드는 49개 에이전트·78개 스킬 모음',
-      },
-      {
         name: 'Fire Your SEO Agency',
         url: 'https://github.com/leopard627/fire-your-seo-agency',
         description: 'SEO·AEO·GEO·네이버 AI 브리핑까지 진단하고 고치는 Claude Code 스킬',
-      },
-      {
-        name: 'Expect',
-        url: 'https://github.com/millionco/expect',
-        description:
-          '에이전트가 만든 변경을 실제 브라우저에서 돌려 성능·보안·깨진 UI까지 검증하는 스킬',
       },
       {
         name: 'Pixelcore',
