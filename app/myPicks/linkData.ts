@@ -219,7 +219,7 @@ export const categories = [
   },
   {
     title: 'AI 관련 서비스',
-    description: 'AI 에이전트, 코딩 도구, 벤치마크 플랫폼까지 — 실무 적용부터 트렌드 파악까지',
+    description: 'AI 모델과 에이전트의 성능을 비교하고 순위를 확인하는 벤치마크 플랫폼',
     links: [
       {
         name: 'Social Bench',
@@ -236,6 +236,12 @@ export const categories = [
         url: 'https://artificialanalysis.ai/',
         description: 'AI 벤더 및 모델 성능을 비교하는 데이터 플랫폼',
       },
+    ],
+  },
+  {
+    title: '스킬 · MCP',
+    description: 'AI 코딩 에이전트의 능력을 확장해 주는 스킬과 MCP 모음',
+    links: [
       {
         name: 'Taste Skill',
         url: 'https://www.tasteskill.dev/',
